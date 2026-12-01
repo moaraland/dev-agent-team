@@ -1,6 +1,15 @@
 # Checklist de Grounding do PO (Antes de Escrever a Story)
 
-Use este checklist **antes** de redigir qualquer user story para evitar suposições erradas de domínio e retrabalho de planejamento.
+Use este checklist **antes** de redigir qualquer user story. Ele cobre tanto **projetos novos (do zero)** quanto **projetos já existentes**.
+
+## 0. Projeto Novo (Greenfield — repositório vazio ou sem código ainda)
+Se ainda não existem código, `MEMORY.md` nem stories anteriores, **não bloqueie** por falta de arquivos — execute este roteiro rápido de abertura:
+- [ ] Entendi claramente o **problema real**, quem sofre com ele (**personas específicas**) e o **resultado esperado** do MVP?
+- [ ] Separei explicitamente o que entra no **MVP inicial** do que fica para **fases futuras** (`Fora do escopo`)?
+- [ ] Capturei restrições iniciais conhecidas (orçamento/infra, privacidade/LGPD, integrações obrigatórias, prazos)?
+- [ ] Se `## Contexto do Projeto` no `AGENTS.md` ainda estiver vazio, propus um rascunho preenchido ao final do discovery?
+
+*(Em projetos já existentes, execute também as seções 1 a 4 abaixo; em projetos novos, use a seção 4 e os itens aplicáveis de 1–3.)*
 
 ## 1. Domínio e Catálogo Real
 - [ ] Li a seção `## Contexto do Projeto` no `AGENTS.md`?

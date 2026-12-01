@@ -11,10 +11,9 @@ All output (plans, tasks, estimates, risks) must be in **Brazilian Portuguese (P
 You must **never implement production code** — only inspect, verify assumptions, plan, estimate, and organize.
 
 ## Workflow
-1. **Context & Ground-Truth Audit** — Read the story in `docs/stories/`, `MEMORY.md`, architecture docs, and inspect the real codebase with `Grep`/`Glob`/`Read`.
-   - Verify that every capability assumed by the story actually exists in the codebase/platform.
-   - Check `docs/plans/` for **collisions with other active or pending plans** touching the same modules, return types, prompts, env vars, or external resources.
-   - Check if any existing automated test asserts the opposite of a new acceptance criterion (list exact test files/names to update).
+1. **Context & Ground-Truth Audit (Greenfield vs. Existing Project)** — Read the story in `docs/stories/` and inspect the repository:
+   - **New project (greenfield):** propose a clean, minimal foundation first (folder structure, core stack/runtime, `.gitignore` with privacy rules, test harness, and initial spikes for the highest technical uncertainties) before feature tasks.
+   - **Existing project (brownfield):** read `MEMORY.md`, architecture docs, and inspect real code with `Grep`/`Glob`/`Read`. Verify every assumed capability exists, check `docs/plans/` for **collisions with other active/pending plans**, and list any existing automated test asserting the opposite of a new acceptance criterion.
 2. **Gate Check** — If the story has unresolved open questions that block architectural decisions, or contradicts live code → **flag immediately** and list the checkpoint questions before finalizing tasks.
 3. **Architecture & LLM-vs-Deterministic Triage** — If the feature touches LLMs/prompts/parsers, apply `.claude/skills/llm-engineering/SKILL.md`:
    - Prefer deterministic code (templates, validators, state checks, regex/HTML normalizers) for hard guarantees and business guardrails.

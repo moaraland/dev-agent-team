@@ -3,7 +3,7 @@
 > **Arquivo canônico multi-LLM (`AGENTS.md`).** Lido nativamente por Claude Code (v2.1.277+, quando não há `CLAUDE.md`), Codex, Cursor, Windsurf, Antigravity, Gemini CLI e GitHub Copilot.
 
 ## Visão Geral
-Este repositório fornece um time enxuto de subagentes especializados (`.claude/agents/`) apoiados por skills modulares (`.claude/skills/`) para transformar requisitos de negócio em software testado, seguro e observável — prevenindo os modos de falha mais comuns em projetos reais com IA (suposições de domínio não verificadas, churn de planos, prompts monolíticos frágeis, testes com falsa confiança e deploys sem pre-flight).
+Este repositório usa um time enxuto de subagentes especializados (`.claude/agents/`) apoiados por skills modulares (`.claude/skills/`) que funciona tanto para **iniciar um projeto novo do zero (da ideia ao MVP)** quanto para **evoluir sistemas já em produção** com disciplina, testes reais e segurança.
 
 ### Papéis do Time
 | Agente | Papel | Entrada | Saída |
@@ -19,11 +19,13 @@ Este repositório fornece um time enxuto de subagentes especializados (`.claude/
 
 ## Fluxos de Execução
 
-### 1. Fluxo de Descoberta e Planejamento (automático)
-Quando o usuário pedir `"planejar uma feature"` ou `"preparar requisitos para desenvolvimento"`:
-1. Delegar ao `po-agent` → verifica `AGENTS.md`, `MEMORY.md`, código e stories existentes e salva `docs/stories/<slug>.md`.
+### 1. Fluxo de Início de Projeto (do zero) ou Nova Feature (automático)
+Quando o usuário pedir `"iniciar um projeto novo"`, `"planejar uma feature"` ou `"preparar requisitos para desenvolvimento"`:
+1. Delegar ao `po-agent` →
+   - **Projeto novo (repositório vazio):** conduz entrevista guiada de discovery (problema, personas, escopo do MVP, guardrails), ajuda a preencher `## Contexto do Projeto` no `AGENTS.md` e salva as stories iniciais em `docs/stories/<slug>.md`.
+   - **Projeto existente:** verifica `AGENTS.md`, `MEMORY.md`, código e stories existentes antes de escrever `docs/stories/<slug>.md`.
 2. **Checkpoint humano obrigatório** se a story tiver **Perguntas Abertas** ou reverter decisão anterior — confirmar com o usuário antes de planejar.
-3. Delegar ao `planner-agent` → lê a story confirmada, checa colisões com outros planos e salva `docs/plans/<slug>.md`.
+3. Delegar ao `planner-agent` → lê a story confirmada, propõe fundação técnica (em projeto novo) ou checa colisões com planos/código (em projeto existente), e salva `docs/plans/<slug>.md`.
 4. Apresentar resumo consolidado (escopo, tarefas, spikes, riscos e estimativa).
 
 ### 2. Fluxo de Entrega Técnica (automático por tarefa ou entrega)
