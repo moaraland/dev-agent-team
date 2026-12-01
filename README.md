@@ -2,9 +2,8 @@
 
 Um kit enxuto, modular e multi-LLM de **subagentes especializados** e **skills de engenharia** desenhado para times de desenvolvimento assistido por IA — construído a partir de lições reais de sistemas em produção (APIs, pipelines de dados, automações e aplicações com LLMs).
 
-Compatível com **Claude Code, OpenAI Codex, Cursor, Windsurf, Antigravity, Gemini CLI e GitHub Copilot**:
-- **`AGENTS.md`** é a fonte canônica única de orquestração e convenções.
-- **`CLAUDE.md`** contém apenas `@AGENTS.md`, permitindo carregamento automático no Claude Code sem duplicação.
+Compatível com **Claude Code (v2.1.277+), OpenAI Codex, Cursor, Windsurf, Antigravity, Gemini CLI e GitHub Copilot**:
+- **`AGENTS.md`** é a fonte canônica única de orquestração e convenções — lida nativamente por todas essas ferramentas (no Claude Code, basta não manter um `CLAUDE.md` na raiz para que o `AGENTS.md` seja carregado automaticamente; você pode confirmar com `/memory`).
 - **`.claude/agents/`** e **`.claude/skills/`** concentram papéis, templates e checklists em um único lugar.
 
 ---
@@ -31,7 +30,6 @@ Este repositório foca em **6 papéis objetivos** e **6 skills de alta alavancag
 ```text
 dev-agent-team/
 ├── AGENTS.md                                     # Orquestração canônica multi-LLM: PO → Planner → Dev → QA → Reviewer (+ Critic)
-├── CLAUDE.md                                     # Ponteiro `@AGENTS.md` para Claude Code
 ├── README.md                                     # Este guia
 ├── .gitignore                                    # Protege .env e settings locais
 ├── templates/
@@ -58,8 +56,7 @@ dev-agent-team/
 ## Como usar em um projeto
 
 1. **Copie os arquivos para a raiz do seu repositório:**
-   - `AGENTS.md`
-   - `CLAUDE.md` *(se usar Claude Code)*
+   - `AGENTS.md` *(remova qualquer `CLAUDE.md` antigo na raiz para que o Claude Code carregue `AGENTS.md` nativamente — confira com `/memory`)*
    - `.claude/` *(agentes e skills)*
 2. **Preencha a seção `## Contexto do Projeto`** no final do `AGENTS.md` usando [`templates/project-context-template.md`](templates/project-context-template.md). Esse passo é obrigatório para evitar que agentes presumam domínio, stack ou regras de negócio.
 3. **Crie um `MEMORY.md` na raiz do projeto** (para decisões cronológicas e incidentes) e as pastas de artefatos (`docs/stories/`, `docs/plans/`, `docs/reviews/`).

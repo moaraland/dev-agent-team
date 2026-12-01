@@ -1,6 +1,6 @@
 # Dev Agent Team — Orquestração de Engenharia Multi-LLM
 
-> **Arquivo canônico multi-LLM (`AGENTS.md`).** Compatível com Codex, Cursor, Windsurf, Antigravity, Gemini CLI, GitHub Copilot e Claude Code (via ponteiro `@AGENTS.md` em `CLAUDE.md`).
+> **Arquivo canônico multi-LLM (`AGENTS.md`).** Lido nativamente por Claude Code (v2.1.277+, quando não há `CLAUDE.md`), Codex, Cursor, Windsurf, Antigravity, Gemini CLI e GitHub Copilot.
 
 ## Visão Geral
 Este repositório fornece um time enxuto de subagentes especializados (`.claude/agents/`) apoiados por skills modulares (`.claude/skills/`) para transformar requisitos de negócio em software testado, seguro e observável — prevenindo os modos de falha mais comuns em projetos reais com IA (suposições de domínio não verificadas, churn de planos, prompts monolíticos frágeis, testes com falsa confiança e deploys sem pre-flight).
