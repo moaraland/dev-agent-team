@@ -1,0 +1,18 @@
+# Sistema / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Ambientes e segredos (nunca versionar)
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Temporários
+*.tmp
+*.log
+__pycache__/
